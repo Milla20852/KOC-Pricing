@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOC Pricing Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center min-h-screen">
+  <div class="bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-2xl w-full max-w-md">
+    <h1 class="text-2xl font-extrabold text-center text-indigo-600 mb-6">尾部KOC报价</h1>
+
+    <label class="block mb-2 text-gray-700 font-medium">Views:</label>
+    <input id="views" type="number" placeholder="输入播放量" class="w-full p-3 border border-gray-300 rounded-xl mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+
+    <label class="block mb-2 text-gray-700 font-medium">账号类型:</label>
+    <select id="type" class="w-full p-3 border border-gray-300 rounded-xl mb-6 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <option value="normal">普通账号</option>
+      <option value="discount">Memes / 优质剧情剪辑</option>
+    </select>
+
+    <button onclick="calculate()" class="w-full bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 rounded-xl font-semibold text-lg hover:opacity-90 transition">计算报价</button>
+
+    <div id="result" class="mt-6 text-center text-xl font-bold text-indigo-700"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const views = parseInt(document.getElementById('views').value);
+      const type = document.getElementById('type').value;
+      let price = 0;
+
+      if (views >= 10000 && views < 50000) {
+        price = 40 + (views - 10000) * (60 / 40000);
+      } else if (views >= 50000 && views < 100000) {
+        price = 100 + (views - 50000) * (100 / 50000);
+      } else if (views >= 100000 && views <= 200000) {
+        price = 200 + (views - 100000) * (100 / 100000);
+      } else {
+        document.getElementById('result').innerText = '不在报价区间内';
+        return;
+      }
+
+      if (type === 'discount') {
+        price = price * 0.3;
+      }
+
+      price = price.toFixed(2);
+
+      document.getElementById('result').innerText = `推荐报价: $${price}`;
+    }
+  </script>
+</body>
+</html>
